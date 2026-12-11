@@ -1,0 +1,12 @@
+.gradle/
+build/
+run/
+test-deps/
+libs/
+*.log
+work/
+art-edit/
+.idea/
+.vscode/
+*.iml
+iteration-entry*.md
