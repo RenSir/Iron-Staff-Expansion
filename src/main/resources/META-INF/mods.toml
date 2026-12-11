@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="[47,48)"
+license="MIT"
+[[mods]]
+modId="iron_staff_expansion"
+version="0.1.0.5"
+displayName="铁魔法法杖拓展"
+authors="RenSir"
+description='''Equip a spell scroll inside each Iron's Spells staff and cast it through the native spellbook casting pipeline.'''
+[[dependencies.iron_staff_expansion]]
+modId="forge"
+mandatory=true
+versionRange="[47.4.20,48)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.iron_staff_expansion]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.20.2)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.iron_staff_expansion]]
+modId="irons_spellbooks"
+mandatory=true
+versionRange="[1.20.1-3.16.4]"
+ordering="AFTER"
+side="BOTH"

@@ -1,0 +1,59 @@
+plugins {
+    id 'net.minecraftforge.gradle' version '[6.0.16,6.2)'
+}
+group = 'github.RenSir'
+version = '0.1.0.5'
+base { archivesName = 'iron_staff_expansion' }
+java { toolchain.languageVersion = JavaLanguageVersion.of(17) }
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            property 'mixin.env.remapRefMap', 'true'
+            property 'mixin.env.refMapRemappingFile', project.file('build/createSrgToMcp/output.srg').absolutePath
+            mods { iron_staff_expansion { source sourceSets.main } }
+        }
+        client {}
+        server { args '--nogui' }
+        gameTestServer { property 'forge.enabledGameTestNamespaces', 'iron_staff_expansion' }
+    }
+}
+repositories {
+    flatDir { dirs 'libs', '../work/v3-iron-spells-20261127' }
+    if (project.hasProperty('runtimeModsDir')) {
+        flatDir { dirs project.property('runtimeModsDir') }
+    }
+    mavenCentral()
+}
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.4.20'
+    implementation fg.deobf('local:irons_spellbooks:1.20.1-3.16.4')
+    if (project.hasProperty('runtimeModsDir')) {
+        runtimeOnly fg.deobf('local:curios:5.14.1+1.20.1')
+        runtimeOnly fg.deobf('local:player-animation-lib:1.0.2-rc1+1.20')
+        runtimeOnly fg.deobf('local:geckolib:4.8.4')
+        runtimeOnly fg.deobf('local:irons_lib:1.20.1-2.4.0')
+        if (project.hasProperty('goetyHudTests')) {
+            runtimeOnly fg.deobf('local:goety:2.5.60.6')
+        }
+    }
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+java { withSourcesJar() }
+tasks.named('jar', Jar).configure {
+    from('LICENSE') { into 'META-INF/licenses'; rename { 'Iron-Staff-Expansion-MIT.txt' } }
+    from('THIRD_PARTY_NOTICES.md') { into 'META-INF' }
+    from('licenses') { into 'META-INF/licenses' }
+    exclude '**/*GameTests*.class'
+    exclude 'data/iron_staff_expansion/structures/empty.nbt'
+    finalizedBy 'reobfJar'
+}
+tasks.register('sourceDistribution', Zip) {
+    archiveClassifier = 'source-project'
+    from(projectDir) {
+        include 'src/**', 'gradle/**', 'gradlew', 'gradlew.bat', 'build.gradle', 'settings.gradle',
+                'gradle.properties', 'LICENSE', 'licenses/**', 'README.md', 'THIRD_PARTY_NOTICES.md',
+                'REQUIREMENTS-2026-12-10.md', 'VALIDATION.md', 'CHANGES-2026-12-10.md'
+    }
+}

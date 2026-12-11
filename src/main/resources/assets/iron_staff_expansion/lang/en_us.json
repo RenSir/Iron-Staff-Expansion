@@ -1,0 +1,6 @@
+{
+  "key.categories.iron_staff_expansion": "Iron Staff Expansion",
+  "key.iron_staff_expansion.open": "Open Staff Scroll Slot",
+  "tooltip.iron_staff_expansion.scroll": "Staff spell: %s",
+  "tooltip.iron_staff_expansion.open": "Press %s to open the scroll slot"
+}
